@@ -1,0 +1,11 @@
+{"ts":"2026-07-18T06:57:23.881Z","v":"8.18.0","op":"generate","baselineTokens":90064,"actualTokens":4074,"savedTokens":85990,"savedPct":95.5,"durationMs":478,"model":null,"ok":true}
+{"ts":"2026-07-19T15:39:58.703Z","v":"8.18.0","op":"ask","baselineTokens":9885,"actualTokens":304,"savedTokens":9581,"savedPct":96.9,"durationMs":58,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-20T11:15:08.023Z","v":"8.18.0","op":"ask","baselineTokens":12565,"actualTokens":576,"savedTokens":11989,"savedPct":95.4,"durationMs":101,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-20T11:17:51.468Z","v":"8.18.0","op":"ask","baselineTokens":15702,"actualTokens":946,"savedTokens":14756,"savedPct":94,"durationMs":110,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-20T11:18:52.136Z","v":"8.28.0","op":"generate","session":"2026-08-20","baselineTokens":93793,"actualTokens":4164,"savedTokens":89629,"savedPct":95.6,"durationMs":512,"model":null,"ok":true}
+{"ts":"2026-08-20T11:29:31.832Z","v":"8.18.0","op":"ask","baselineTokens":18430,"actualTokens":636,"savedTokens":17794,"savedPct":96.5,"durationMs":67,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-20T12:11:17.355Z","v":"8.18.0","op":"ask","baselineTokens":15702,"actualTokens":872,"savedTokens":14830,"savedPct":94.4,"durationMs":84,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-20T12:19:39.279Z","v":"8.18.0","op":"ask","baselineTokens":13645,"actualTokens":592,"savedTokens":13053,"savedPct":95.7,"durationMs":58,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-20T12:30:31.957Z","v":"8.18.0","op":"ask","baselineTokens":20684,"actualTokens":839,"savedTokens":19845,"savedPct":95.9,"durationMs":79,"model":"gpt-4o","ok":true}
+{"ts":"2026-08-28T19:50:44.656Z","v":"8.18.0","op":"ask","baselineTokens":19812,"actualTokens":824,"savedTokens":18988,"savedPct":95.8,"durationMs":56,"model":"gpt-4o","ok":true}
+{"ts":"2026-10-15T11:38:07.728Z","v":"8.18.0","op":"ask","baselineTokens":19306,"actualTokens":1055,"savedTokens":18251,"savedPct":94.5,"durationMs":64,"model":"gpt-4o","ok":true}

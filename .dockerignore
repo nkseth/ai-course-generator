@@ -1,0 +1,12 @@
+.git
+.claude
+.context
+node_modules
+data
+output
+test
+docs
+deploy
+.env
+.env.*
+*.md

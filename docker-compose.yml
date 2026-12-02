@@ -1,0 +1,66 @@
+# Postgres is the only infrastructure (jobs table + pg-boss queue + LISTEN/NOTIFY for SSE).
+#
+#   cp .env.example .env   # fill in secrets
+#   docker compose up -d --build
+#
+# To use an external database (e.g. RDS) set DATABASE_URL_DOCKER in .env.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: ${DATABASE_URL_DOCKER:-postgres://postgres:localdevpassword@postgres:5432/courses}
+    UPLOADS_DIR: /app/data/uploads
+    OUTPUT_DIR: /app/output/videos
+  volumes:
+    - uploads_data:/app/data/uploads
+  depends_on:
+    postgres:
+      condition: service_healthy
+  restart: unless-stopped
+  logging: *default-logging
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: localdevpassword
+      POSTGRES_DB: courses
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d courses"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *default-logging
+
+  api:
+    <<: *app
+    command: ["node", "src/server.ts"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    mem_limit: 512m
+
+  worker:
+    <<: *app
+    command: ["node", "src/worker.ts"]
+    stop_grace_period: 60s
+    volumes:
+      - uploads_data:/app/data/uploads
+      - ./output:/app/output
+    mem_limit: 2g
+
+volumes:
+  uploads_data:
+  postgres_data:

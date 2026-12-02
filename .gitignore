@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Runtime data (uploads, generated videos)
+data/
+output/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+*.log
